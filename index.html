@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nils sine fagbøker — Startside</title>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('delta-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              bg: 'var(--nordic-bg)',
+              surface: 'var(--nordic-surface)',
+              ink: 'var(--nordic-ink)',
+              muted: 'var(--nordic-muted)',
+              border: 'var(--nordic-border)',
+              accent: 'var(--nordic-accent)',
+              accentSoft: 'var(--nordic-accent-soft)',
+              accentDark: 'var(--nordic-accent-dark)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --nordic-bg: #F6F8F7;
+      --nordic-surface: #FFFFFF;
+      --nordic-ink: #182226;
+      --nordic-muted: #526066;
+      --nordic-border: #E0E7E5;
+      --nordic-accent: #0F766E;
+      --nordic-accent-soft: #E6F4F1;
+      --nordic-accent-dark: #115E59;
+    }
+
+    html.dark {
+      --nordic-bg: #0D1417;
+      --nordic-surface: #152025;
+      --nordic-ink: #E8F0F0;
+      --nordic-muted: #98AEB3;
+      --nordic-border: #25363D;
+      --nordic-accent: #2DD4BF;
+      --nordic-accent-soft: #133533;
+      --nordic-accent-dark: #5EEAD4;
+      color-scheme: dark;
+    }
+
+    html.dark .bg-white {
+      background-color: var(--nordic-surface) !important;
+    }
+    html.dark .bg-white\/90 {
+      background-color: rgba(21, 32, 37, 0.9) !important;
+    }
+
+    .nordic-hero-bg {
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(15, 118, 110, 0.10) 0%, transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(14, 116, 144, 0.07) 0%, transparent 50%);
+    }
+    html.dark .nordic-hero-bg {
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(45, 212, 191, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(56, 189, 248, 0.08) 0%, transparent 50%);
+    }
+
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -10px rgba(15, 118, 110, 0.14);
+    }
+    html.dark .card-lift:hover {
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-nordic-bg text-nordic-ink font-sans antialiased transition-colors duration-200 selection:bg-nordic-accentSoft selection:text-nordic-accentDark">
+
+  <!-- Toppbar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-nordic-border">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-nordic-accent text-white dark:text-slate-950 font-bold text-sm tracking-tight shadow-xs">
+          NN
+        </span>
+        <div class="min-w-0">
+          <span class="block text-sm font-semibold leading-tight tracking-tight text-nordic-ink">Nils sine fagbøker</span>
+          <span class="block text-[11px] uppercase tracking-wider text-nordic-muted font-medium">Læringsplattform</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Bytt mellom lys og mørk modus"
+        title="Bytt lys/mørk modus"
+        class="inline-flex items-center gap-2 rounded-lg border border-nordic-border bg-nordic-bg/70 px-3 py-1.5 text-xs font-medium text-nordic-muted hover:text-nordic-ink hover:border-nordic-accent/40 transition"
+      >
+        <svg class="theme-icon-sun hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+        <svg class="theme-icon-moon h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+        </svg>
+        <span class="hidden sm:inline theme-label-light">Mørk modus</span>
+        <span class="hidden theme-label-dark">Lys modus</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hovedinnhold -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+
+    <!-- Intro / Hero -->
+    <section class="nordic-hero-bg rounded-3xl bg-white border border-nordic-border p-6 sm:p-10 shadow-2xs mb-10">
+      <div class="inline-flex items-center gap-2 rounded-full bg-nordic-accentSoft px-3 py-1 text-xs font-semibold text-nordic-accentDark mb-4">
+        <span>Digitale lærebøker</span>
+        <span aria-hidden="true">•</span>
+        <span>Videregående skole</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-nordic-ink mb-4">
+        Velkommen til Nils sin portal
+      </h1>
+
+      <p class="text-base sm:text-lg text-nordic-muted leading-relaxed max-w-2xl">
+        Velg faget du vil jobbe med under. Hver bok inneholder strukturerte kapitler, illustrasjoner, begrepsforklaringer og oppgaver tilpasset undervisningen.
+      </p>
+    </section>
+
+    <!-- Fagkort -->
+    <section aria-label="Fagbøker">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-nordic-muted">
+          Velg fagbok
+        </h2>
+        <span class="text-xs text-nordic-muted">3 bøker tilgjengelig</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Kort 1: Geografi -->
+        <a
+          href="https://nilsnaas.github.io/Geografi/"
+          class="card-lift group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent/50 p-5 sm:p-6 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-nordic-accent"
+        >
+          <div>
+            <div class="mb-5 rounded-xl bg-nordic-bg/80 border border-nordic-border/80 p-3 flex items-center justify-center overflow-hidden">
+              <img
+                src="images/geografi-cover.jpg"
+                alt="Bokcover for Geografi for videregående skole vg2 (LK20)"
+                class="w-full max-w-[220px] aspect-[3/4] object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-serif text-2xl font-semibold tracking-tight text-nordic-ink group-hover:text-nordic-accentDark transition-colors">
+                Geografi
+              </h3>
+              <span class="rounded-full border border-nordic-border px-2.5 py-0.5 text-[11px] font-medium text-nordic-muted shrink-0">
+                Vg2 · LK20
+              </span>
+            </div>
+
+            <p class="text-sm text-nordic-muted leading-relaxed mb-6">
+              Utforsk jordas ytre og indre krefter, landformer i Norge, vær, klima og hvordan naturprosesser former landskapet rundt oss.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-nordic-border flex items-center justify-between text-xs font-semibold text-nordic-accent group-hover:text-nordic-accentDark transition-colors">
+            <span>Åpne Geografi</span>
+            <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- Kort 2: Samfunnsgeografi -->
+        <a
+          href="https://nilsnaas.github.io/Samfunnsgeografi/"
+          class="card-lift group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent/50 p-5 sm:p-6 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-nordic-accent"
+        >
+          <div>
+            <div class="mb-5 rounded-xl bg-nordic-bg/80 border border-nordic-border/80 p-3 flex items-center justify-center overflow-hidden">
+              <img
+                src="images/samfunnsgeografi-cover.jpg"
+                alt="Bokcover for Samfunnsgeografi programfag vg2 og vg3 (LK20)"
+                class="w-full max-w-[220px] aspect-[3/4] object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-serif text-2xl font-semibold tracking-tight text-nordic-ink group-hover:text-nordic-accentDark transition-colors">
+                Samfunnsgeografi
+              </h3>
+              <span class="rounded-full border border-nordic-border px-2.5 py-0.5 text-[11px] font-medium text-nordic-muted shrink-0">
+                Vg2/Vg3 · LK20
+              </span>
+            </div>
+
+            <p class="text-sm text-nordic-muted leading-relaxed mb-6">
+              Lær om befolkningsutvikling, urbanisering, ressursforvaltning, migrasjon og hvordan mennesker og samfunn påvirker hverandre globalt.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-nordic-border flex items-center justify-between text-xs font-semibold text-nordic-accent group-hover:text-nordic-accentDark transition-colors">
+            <span>Åpne Samfunnsgeografi</span>
+            <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- Kort 3: Samfunnskunnskap -->
+        <a
+          href="https://nilsnaas.github.io/Samfunnsbok/"
+          class="card-lift group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent/50 p-5 sm:p-6 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-nordic-accent"
+        >
+          <div>
+            <div class="mb-5 rounded-xl bg-nordic-bg/80 border border-nordic-border/80 p-3 flex items-center justify-center overflow-hidden">
+              <img
+                src="images/samfunnskunnskap-cover.jpg"
+                alt="Bokcover for Samfunnskunnskap for videregående skole vg2 (LK20)"
+                class="w-full max-w-[220px] aspect-[3/4] object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-serif text-2xl font-semibold tracking-tight text-nordic-ink group-hover:text-nordic-accentDark transition-colors">
+                Samfunnskunnskap
+              </h3>
+              <span class="rounded-full border border-nordic-border px-2.5 py-0.5 text-[11px] font-medium text-nordic-muted shrink-0">
+                Vg2 · LK20
+              </span>
+            </div>
+
+            <p class="text-sm text-nordic-muted leading-relaxed mb-6">
+              Nils sin samfunnsbok om politikk og makt, demokrati, individ og samfunn, samt kultur og mangfold – med begrepsbank og oppgaver.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-nordic-border flex items-center justify-between text-xs font-semibold text-nordic-accent group-hover:text-nordic-accentDark transition-colors">
+            <span>Åpne Samfunnskunnskap</span>
+            <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bunntekst -->
+  <footer class="border-t border-nordic-border bg-white/90">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-nordic-muted">
+      <p>Nils sine fagbøker · Digital læringsplattform</p>
+      <p>Skandinavisk utforming med lys og mørk modus</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.documentElement;
+      const toggles = document.querySelectorAll('[data-theme-toggle]');
+
+      const syncThemeUI = () => {
+        const isDark = root.classList.contains('dark');
+        document.querySelectorAll('.theme-icon-sun').forEach((el) => el.classList.toggle('hidden', !isDark));
+        document.querySelectorAll('.theme-icon-moon').forEach((el) => el.classList.toggle('hidden', isDark));
+        document.querySelectorAll('.theme-label-light').forEach((el) => {
+          el.classList.toggle('sm:inline', !isDark);
+          el.classList.toggle('hidden', true);
+        });
+        document.querySelectorAll('.theme-label-dark').forEach((el) => {
+          el.classList.toggle('sm:inline', isDark);
+          el.classList.toggle('hidden', true);
+        });
+      };
+
+      syncThemeUI();
+
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isDark = root.classList.toggle('dark');
+          localStorage.setItem('delta-theme', isDark ? 'dark' : 'light');
+          syncThemeUI();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
